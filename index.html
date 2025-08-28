@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТехноМир - Интернет-магазин техники</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f9fafb;
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #374151;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+
+        .cart-btn {
+            background: #10b981;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+
+        .cart-btn:hover {
+            background: #059669;
+        }
+
+        .contact-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #3730a3;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 10px;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: #374151;
+            text-decoration: none;
+        }
+
+        /* Главная секция */
+        .hero-section {
+            height: 550px;
+            width: 1420px;
+            background-image: url(https://avatars.mds.yandex.net/i?id=30ca180a5f24653c8870b16fe0e6fed62385abe7-9690504-images-thumbs&n=13);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            background: white;
+            color: #4f46e5;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #f3f4f6;
+        }
+
+        /* Преимущества */
+        .advantages-section {
+            padding: 64px 20px;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            color: #111827;
+            margin-bottom: 48px;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .advantage-item {
+            text-align: center;
+        }
+
+        .advantage-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .advantage-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .advantage-text {
+            color: #6b7280;
+        }
+
+        /* Товары */
+        .products-section {
+            padding: 64px 20px;
+            background: #f9fafb;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .filter-btn {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .filter-btn:not(.active) {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 500px;
+            width: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+.product-card img{
+    height: 550px;
+    width: 480px;
+}
+.loi img{
+    height: 510px;
+    width: 600px;
+}
+.l img{
+            width: 430px;
+            height: 500px;
+        }
+        .l4 img{
+            width: 500px;
+            height: 500px;
+        }
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .buy-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #3730a3;
+        }
+
+        /* Корзина */
+        .cart-section {
+            padding: 64px 20px;
+            background: #f9fafb;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cart-empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .cart-empty-text {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .cart-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background: #e5e7eb;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #d1d5db;
+        }
+
+        .quantity-display {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .cart-total {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .cart-total-final {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4f46e5;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 12px;
+        }
+
+        .checkout-btn {
+            background: #080b0a;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #059669;
+        }
+
+        /* О нас */
+        .about-section {
+            padding: 64px 20px;
+            background: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .stat-text {
+            color: #6b7280;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 400px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #9ca3af;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: #6b7280;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+        }
+
+        .contact-label {
+            font-weight: 600;
+        }
+
+        .contact-value {
+            color: #4f46e5;
+        }
+
+        .social-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .social-text {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .social-link {
+            font-size: 24px;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+
+        /* Футер */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 32px 20px;
+            text-align: center;
+        }
+
+        .footer-text {
+            margin-bottom: 8px;
+        }
+
+        .footer-subtext {
+            color: #9ca3af;
+        }
+
+        /* Скрытые элементы */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .advantages-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-item-controls {
+                justify-content: center;
+            }
+        }
+        .m img{
+width: 390px;
+height: 500px;
+        }
+        .n img{
+width: 450px;
+height: 500px;
+        }
+.p img{
+    width: 380px;
+    height: 450px;
+}
+.cart-btn{
+    background-color: #ff2204;
+}
+.v img{
+    width: 410px;
+height: 420px;
+}
+.c img{
+    width: 400px;
+    height: 500px;
+}
+.s img{
+    width: 750px;
+    height: 500px;
+}
+.e img{
+    height: 500px;
+}
+.r img{
+    height: 500px;
+    width: 750px;
+}
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"> ТехноМир</div>
+            <div class="nav-menu">
+                <a href="#" onclick="showSection('home')" class="nav-link">Главная</a>
+                <a href="#" onclick="showSection('products')" class="nav-link">Товары</a>
+                <a href="#" onclick="showSection('about')" class="nav-link">О нас</a>
+                <button onclick="showSection('cart')" class="cart-btn">🛒 Корзина (<span id="cartCount">0</span>)</button>
+                <button onclick="showContacts()" class="contact-btn">Контакты</button>
+            </div>
+            <button onclick="toggleMobileMenu()" class="mobile-menu-btn">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="mobile-menu hidden">
+            <a href="#" onclick="showSection('home')">Главная</a>
+            <a href="#" onclick="showSection('products')">Товары</a>
+            <a href="#" onclick="showSection('about')">О нас</a>
+            <a href="#" onclick="showSection('cart')">🛒 Корзина (<span id="mobileCartCount">0</span>)</a>
+            <button onclick="showContacts()" style="background: none; border: none; color: #4f46e5; font-weight: 600; padding: 10px 15px; width: 100%; text-align: left;">Контакты</button>
+        </div>
+    </nav>
+
+    <!-- Главная секция -->
+    <section id="homeSection" class="section">
+        <div class="hero-section">
+            <h1 class="hero-title">Добро пожаловать в ТехноМир</h1>
+            <p class="hero-subtitle">Лучшая техника по доступным ценам</p>
+            <button onclick="showSection('products')" class="hero-btn">Посмотреть товары</button>
+        </div>
+
+        <!-- Преимущества -->
+        <div class="advantages-section">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <div class="advantage-icon">🚚</div>
+                    <h3 class="advantage-title">Быстрая доставка</h3>
+                    <p class="advantage-text">Доставляем по всему Кыргызстану за 5-6 часа</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🛡️</div>
+                    <h3 class="advantage-title">Гарантия качества</h3>
+                    <p class="advantage-text">Официальная гарантия на всю технику</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">💰</div>
+                    <h3 class="advantage-title">Лучшие цены</h3>
+                    <p class="advantage-text">Конкурентные цены и регулярные скидки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция товаров -->
+    <section id="productsSection" class="section hidden">
+        <div class="products-section">
+            <h2 class="section-title">Наши товары</h2>
+            
+            <!-- Категории -->
+            <div class="filter-buttons">
+                <button onclick="filterProducts('all')" class="filter-btn active">Все</button>
+                <button onclick="filterProducts('phones')" class="filter-btn">Телефоны</button>
+                <button onclick="filterProducts('laptops')" class="filter-btn">Ноутбуки</button>
+                <button onclick="filterProducts('tablets')" class="filter-btn">Планшеты</button>
+            </div>
+
+            <!-- Товары -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Телефоны -->
+                <div class="product-card" data-category="phones">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);">
+                        <img src="./image/m1.png" alt="">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">iPhone 15 Pro gold</h3>
+                        <p class="product-description">Новейший флагман от Apple с чипом A17 Pro</p>
+                        <div class="product-footer">
+                            <span class="product-price">89 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('iPhone 15 Pro gold', 89990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="phones">
+                    <div class="product-image" style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
+                        <div class="loi">
+                        <img src="https://login.kg/image/cache/catalog/new/Phones/Samsung/S24%20Ultra/1-500x400.jpg" alt="">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung Galaxy S24</h3>
+                        <p class="product-description">Мощный Android-смартфон с ИИ</p>
+                        <div class="product-footer">
+                            <span class="product-price">74 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Samsung Galaxy S24', 74990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+  <div class="product-card" data-category="phones">
+                    <div class="product-image" style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
+                        <div class="l4">
+                        <img src="./image/m3.png" alt="">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">iPhone 15 Pro red на 595 Gb,</h3>
+                        <p class="product-description">Новейший флагман от Apple</p>
+                        <div class="product-footer">
+                            <span class="product-price">74 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('iPhone 15 Pro red', 74990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- ----------------------------- -->
+                 <div class="product-card" data-category="phones">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);">
+                        <div class="m">
+                        <img src="./image/m4.png" alt="">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">iPhone 14 Pro max </h3>
+                        <p class="product-description">Новейший флагман от Apple на 456 Gb,</p>
+                        <div class="product-footer">
+                            <span class="product-price">89 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('iPhone 14 Pro max', 89990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+                  <div class="product-card" data-category="phones">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);">
+                        <div class="n">
+                        <img src="https://cdn1.ozone.ru/s3/multimedia-1-d/6981173509.jpg" alt="">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Redmi note 15 pro+</h3>
+                        <p class="product-description">Новейший телефон от Redmi </p>
+                        <div class="product-footer">
+                            <span class="product-price">89 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Redmi note 15 pro+', 89990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ноутбуки-компьютеры -->
+                <div class="product-card" data-category="laptops">
+                    <div class="product-image" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                        <div class="l">
+                       <img src="https://asiastore.kg/image/cache/catalog/1newpage/apple/macbook/air/airm3/air13/mba13-m3-silver-gallery1-202402-1200x1200.jpeg" alt="">
+                       </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">MacBook Air M3</h3>
+                        <p class="product-description">Легкий и мощный ноутбук для работы</p>
+                        <div class="product-footer">
+                            <span class="product-price">129 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('MacBook Air M3', 129990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="laptops">
+                    <div class="product-image" style="background: linear-gradient(135deg, #0b0909 0%, #2d2828 100%);">
+                        <div class="v">
+                            <img src="https://img.jabko.ua/image/cache/catalog/products/2024/02/291118/54fdbdfb-1397x1397.jpg.webp" alt="">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">ASUS ROG Strix</h3>
+                        <p class="product-description">Игровой ноутбук с RTX 4070</p>
+                        <div class="product-footer">
+                            <span class="product-price">159 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('ASUS ROG Strix', 159990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+<div class="product-card" data-category="laptops">
+                    <div class="product-image" style="background: linear-gradient(135deg, #fcfbfb 0%, #faf9f9 100%);">
+                        <div class="c">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8zr2WVlVyaHwSuQnl33Wf3NYqtQkY65_QwA&s" alt="">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"> DIGITALRAZOR НА 1TB</h3>
+                        <p class="product-description">ИГРОВОЙ КОМПЬЮТЕР
+</p>
+                        <div class="product-footer">
+                            <span class="product-price">159 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('DIGITALRAZOR', 159990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Планшеты -->
+                <div class="product-card" data-category="tablets">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);">
+                       <img src="https://avatars.mds.yandex.net/i?id=5323b6173985d74a5402d99fddbcbc7fcd626d22-5404314-images-thumbs&n=13" alt="">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">iPad Pro 12.9"</h3>
+                        <p class="product-description">Профессиональный планшет с M2</p>
+                        <div class="product-footer">
+                            <span class="product-price">109 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('iPad Pro 12.9', 109990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="tablets">
+                    <div class="product-image" style="background: linear-gradient(135deg, #fbfaf9 0%, #fcfcfc 100%);">
+                        <div class="e">
+                       <img src="https://avatars.mds.yandex.net/i?id=df1005c50ab705c4ea2ea46a218d7f76125e54bc-5212775-images-thumbs&n=13" alt="">
+                       </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung Galaxy Tab S9</h3>
+                        <p class="product-description">Планшет с S Pen в комплекте</p>
+                        <div class="product-footer">
+                            <span class="product-price">64 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Samsung Galaxy Tab S9', 64990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="tablets">
+                    <div class="product-image" style="background: linear-gradient(135deg, #fdfcfa 0%, #faf9f9 100%);">
+                        <div class="s">
+                       <img src="https://avatars.mds.yandex.net/get-mpic/6062993/2a0000019623b0aeebb18b2208f056a90e92/orig" alt="">
+                       </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Apple iPad Pro 13 M4</h3>
+                        <p class="product-description">Планшет </p>
+                        <div class="product-footer">
+                            <span class="product-price">64 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Apple iPad Pro 13 M4', 64990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="tablets">
+                    <div class="product-image" style="background: linear-gradient(135deg, #fbfaf9 0%, #fcfcfc 100%);">
+                        <div class="r">
+                       <img src="https://static.insales-cdn.com/files/1/7084/27278252/original/apple_ipad_pro_2020_02-1680453036967.jpg" alt="">
+                       </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">iPad Pro 11 и iPad Pro 12,9</h3>
+                        <p class="product-description">Планшет с S Pen в комплекте</p>
+                        <div class="product-footer">
+                            <span class="product-price">64 990 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('iPad Pro 11', 64990)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция корзины -->
+    <section id="cartSection" class="section hidden">
+        <div class="cart-section">
+            <h2 class="section-title">Корзина</h2>
+            
+            <div id="cartEmpty" class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p class="cart-empty-text">Ваша корзина пуста</p>
+                <button onclick="showSection('products')" class="hero-btn">Перейти к покупкам</button>
+            </div>
+
+            <div id="cartItems" class="cart-items hidden">
+                <!-- Товары в корзине будут добавляться сюда -->
+            </div>
+
+            <div id="cartTotal" class="cart-total hidden">
+                <div class="cart-total-row">
+                    <span>Товары:</span>
+                    <span id="subtotal">0 ₽</span>
+                </div>
+                <div class="cart-total-row">
+                    <span>Доставка:</span>
+                    <span>Бесплатно</span>
+                </div>
+                <div class="cart-total-row cart-total-final">
+                    <span>Итого:</span>
+                    <span id="total">0 ₽</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "О нас" -->
+    <section id="aboutSection" class="section hidden">
+        <div class="about-section">
+            <div class="about-content">
+                <h2 class="section-title">О компании ТехноМир</h2>
+                <p class="about-text">
+                    ТехноМир — это ведущий интернет-магазин электроники в Кыргызстане. Мы работаем уже более 10 лет и за это время завоевали доверие тысяч покупателей.
+                </p>
+                <p class="about-text">
+                    Наша миссия — сделать современные технологии доступными для каждого. Мы предлагаем только оригинальную технику от проверенных производителей с официальной гарантией.
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">50,000+</div>
+                        <p class="stat-text">Довольных клиентов</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1,000+</div>
+                        <p class="stat-text">Товаров в каталоге</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно контактов -->
+    <div id="contactModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button onclick="hideContacts()" class="modal-close">&times;</button>
+            
+            <h3 class="modal-title">Наши контакты</h3>
+            
+            <div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <p class="contact-label">Телефон:</p>
+                        <p class="contact-value">+996 703 885 933</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <p class="contact-label">Email:</p>
+                        <p class="contact-value">info@technomir.ru</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <p class="contact-label">Адрес:</p>
+                        <p style="color: #6b7280;">пр. Манаса 45, Бишкек</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div>
+                        <p class="contact-label">Режим работы:</p>
+                        <p style="color: #6b7280;">Пн-Пт: 9:00-20:00<br>Сб-Вс: 10:00-18:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-section">
+                <p class="social-text">Мы в социальных сетях:</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">💬</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p class="footer-text">&copy; 2024 ТехноМир. Все права защищены.</p>
+        <p class="footer-subtext">Лучшая техника по лучшим ценам</p>
+    </footer>
+
+    <script>
+        // Корзина
+        let cart = [];
+
+        // Функции навигации
+        function showSection(sectionName) {
+            // Скрываем все секции
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Показываем нужную секцию
+            document.getElementById(sectionName + 'Section').classList.remove('hidden');
+            
+            // Обновляем активную ссылку в навигации
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('text-indigo-600', 'font-semibold');
+                link.classList.add('text-gray-700');
+            });
+            
+            // Закрываем мобильное меню
+            document.getElementById('mobileMenu').classList.add('hidden');
+
+            // Если показываем корзину, обновляем её
+            if (sectionName === 'cart') {
+                updateCartDisplay();
+            }
+        }
+
+        // Функции корзины
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: Date.now(),
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            
+            // Показываем уведомление
+            alert(`${name} добавлен в корзину!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartCount();
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            document.getElementById('mobileCartCount').textContent = totalItems;
+        }
+
+        function updateCartDisplay() {
+            const cartEmpty = document.getElementById('cartEmpty');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartEmpty.classList.remove('hidden');
+                cartItems.classList.add('hidden');
+                cartTotal.classList.add('hidden');
+            } else {
+                cartEmpty.classList.add('hidden');
+                cartItems.classList.remove('hidden');
+                cartTotal.classList.remove('hidden');
+
+                // Обновляем список товаров
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            Фото
+                        </div>
+                        <div class="cart-item-info">
+                            <h3 class="cart-item-title">${item.name}</h3>
+                            <p class="cart-item-price">${item.price.toLocaleString()} ₽</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">Удалить</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Обновляем итоговую сумму
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' ₽';
+                document.getElementById('total').textContent = subtotal.toLocaleString() + ' ₽';
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Спасибо за заказ! Сумма к оплате: ${total.toLocaleString()} ₽\n\nМы свяжемся с вами для подтверждения заказа.`);
+            
+            // Очищаем корзину
+            cart = [];
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Функции для контактов
+        function showContacts() {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideContacts() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Закрытие модального окна при клике вне его
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideContacts();
+            }
+        });
+
+        // Мобильное меню
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Фильтрация товаров
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Обновляем кнопки фильтра
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            
+            // Фильтруем товары
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Закрытие модального окна по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideContacts();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'975d3012b1a57049',t:'MTc1NjMxNDY4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
